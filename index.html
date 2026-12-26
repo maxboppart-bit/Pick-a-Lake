@@ -7029,7 +7029,7 @@ html.quer body { position: fixed; top: 0; left: 0; margin: 0; width: var(--qw, 1
 html.quer main { flex-direction: row !important; }
 /* Handy: Kopfzeile mit Hintergrundbild ausblenden, damit Karte und Liste mehr Platz haben */
 html.quer header { display: none !important; }
-@media (max-width: 700px) { header { display: none !important; } }
+@media (max-width: 700px), (max-height: 520px), (pointer: coarse) and (max-width: 1000px) { header { display: none !important; } }
 html.quer #liste { width: 230px !important; height: auto !important; border-top: none !important; }
 html.quer #detail { left: auto !important; right: 10px !important; width: 300px !important; top: 10px !important; bottom: auto !important; max-height: calc(100% - 20px) !important; }
 html.quer #info { display: none !important; }
