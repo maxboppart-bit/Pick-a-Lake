@@ -7027,6 +7027,9 @@ html.quer, html.quer body { overflow: hidden; }
 html.quer body { position: fixed; top: 0; left: 0; margin: 0; width: var(--qw, 100vh); height: var(--qh, 100vw);
   transform-origin: top left; transform: translateX(var(--qh, 100vw)) rotate(90deg); }
 html.quer main { flex-direction: row !important; }
+/* Handy: Kopfzeile mit Hintergrundbild ausblenden, damit Karte und Liste mehr Platz haben */
+html.quer header { display: none !important; }
+@media (max-width: 700px) { header { display: none !important; } }
 html.quer #liste { width: 230px !important; height: auto !important; border-top: none !important; }
 html.quer #detail { left: auto !important; right: 10px !important; width: 300px !important; top: 10px !important; bottom: auto !important; max-height: calc(100% - 20px) !important; }
 html.quer #info { display: none !important; }
@@ -7483,11 +7486,11 @@ const KOMOOT = {
       "lej-minor": "https://www.komoot.com/highlight/553267",
   "lago-vago": "https://www.komoot.com/highlight/2258956",
       "crestasee": "https://www.komoot.com/highlight/94342",
-      "chammseeli": "https://www.google.com/maps/search/?api=1&query=Chammseeli+Flumserberg",
+      "chammseeli": "https://www.google.com/maps/search/Chammseeli/@47.03154,9.18551,15z",
       "lai-da-ravais-ch-sur": "https://www.komoot.com/highlight/247289",
   "lai-tigiel": "https://www.komoot.com/highlight/658273",
   "haexeseeli": "https://www.komoot.com/highlight/589539",
-  "seenalper-seeli": "https://www.google.com/maps/search/?api=1&query=Seenalper+Seeli",
+  "seenalper-seeli": "https://www.komoot.com/highlight/5852684",
   "tschawinersee": "https://www.komoot.com/highlight/6202255",
   "geisspfadsee": "https://www.komoot.com/highlight/3723296",
   "oberhornsee": "https://www.komoot.com/highlight/162844",
@@ -7499,8 +7502,8 @@ const KOMOOT = {
   "lago-superiore": "https://www.komoot.com/highlight/2682316",
   "lago-di-morghirolo": "https://www.komoot.com/highlight/555248",
   "lago-di-leit": "https://www.komoot.com/highlight/471648",
-  "laghetti-laiozz": "https://www.google.com/maps/search/?api=1&query=Laghetti+Laiozz",
-  "lai-da-faschalba": "https://www.google.com/maps/search/?api=1&query=Lai+da+Fasch%27Alba",
+  "laghetti-laiozz": "https://www.google.com/maps/search/Laghetti%20Laiozz/@46.46264,8.55522,15z",
+  "lai-da-faschalba": "https://www.komoot.com/highlight/5900146",
   "hueenersee": "https://www.komoot.com/highlight/905118",
   "oberstsee": "https://www.komoot.com/highlight/511421",
   "lej-muragl": "https://www.komoot.com/highlight/506794",
@@ -7510,23 +7513,23 @@ const KOMOOT = {
   "grundsee-loetschental": "https://www.komoot.com/highlight/286511",
   "urdensee": "https://www.komoot.com/highlight/3519601",
   "lac-des-audannes": "https://www.komoot.com/highlight/6313487",
-  "lai-encarden": "https://www.google.com/maps/search/?api=1&query=Lai+Encarden",
+  "lai-encarden": "https://www.google.com/maps/search/Lai%20Encarden/@46.64886,8.91345,15z",
   "crap-alv-lajets": "https://www.komoot.com/highlight/711678",
   "guraletschsee": "https://www.komoot.com/highlight/470962",
   "lag-serein": "https://www.komoot.com/highlight/163439",
   "lai-grand": "https://www.komoot.com/highlight/867796",
   "pischasee": "https://www.komoot.com/highlight/7766254",
   "graetlisee": "https://www.komoot.com/highlight/2620847",
-  "tschingelsee-brunnital": "https://www.google.com/maps/search/?api=1&query=Tschingelseeli+Bristen",
+  "tschingelsee-brunnital": "https://www.google.com/maps/search/Tschingelseeli/@46.77434,8.81713,15z",
   "lac-de-louvie": "https://www.komoot.com/highlight/2167383",
   "lac-d-arpitettaz": "https://www.komoot.com/highlight/890508",
   "lunghinsee": "https://www.komoot.com/highlight/987740",
   "lej-grevasalvas": "https://www.komoot.com/highlight/757965",
   "partnunsee": "https://www.komoot.com/highlight/244927",
-  "lac-du-grand-le": "https://www.google.com/maps/search/?api=1&query=Lac+du+Grand+L%C3%A9+Bourg-Saint-Pierre",
+  "lac-du-grand-le": "https://www.google.com/maps/search/Lac%20du%20Grand%20L%C3%A9/@45.89290,7.15915,15z",
   "gouille-du-dragon": "https://www.komoot.com/highlight/3694843",
-  "rundsee-obergoms": "https://www.google.com/maps/search/?api=1&query=Rundsee+Obergoms",
-  "mittler-see": "https://www.google.com/maps/search/?api=1&query=Mittler+See+Fl%C3%A4sch",
+  "rundsee-obergoms": "https://www.google.com/maps/search/Rundsee/@46.53543,8.29435,15z",
+  "mittler-see": "https://www.komoot.com/highlight/5042017",
   "iffigsee": "https://www.komoot.com/highlight/519892",
   "bachalpsee": "https://www.komoot.com/highlight/192656",
   "aelplisee": "https://www.komoot.com/highlight/481313",
@@ -7541,13 +7544,13 @@ const KOMOOT = {
       "lagh-da-val-viola": "https://www.komoot.com/highlight/172384",
       "lago-di-saoseo": "https://www.komoot.com/de-de/highlight/329538",
       "lai-blau-guarda": "https://www.komoot.com/highlight/99527",
-  "lai-blau-lukmanier": "https://www.google.com/maps/search/?api=1&query=Lai+Blau+Lukmanier",
+  "lai-blau-lukmanier": "https://www.komoot.com/highlight/99527",
       "lai-da-macun": "https://www.komoot.com/highlight/756839",
       "lai-da-rims": "https://www.komoot.com/highlight/71044",
       "lai-da-tuma": "https://www.komoot.com/highlight/172598",
       "le-grammont": "https://www.komoot.com/highlight/877674",
       "nidersee": "https://www.komoot.com/highlight/526768",
-  "obersee-gurtnellen": "https://www.google.com/maps/search/?api=1&query=Obersee%2C+6482+Gurtnellen",
+  "obersee-gurtnellen": "https://www.komoot.com/highlight/4736633",
       "sachserluecke": "https://www.komoot.com/highlight/7608655",
       "schottensee": "https://www.komoot.com/highlight/171209",
       "schwellisee": "https://www.komoot.com/highlight/781750",
@@ -7555,12 +7558,12 @@ const KOMOOT = {
       "seewlisee": "https://www.komoot.com/highlight/909707",
       "stockhorn": "https://www.komoot.com/highlight/219419",
       "surettaseen": "https://www.komoot.com/de-de/highlight/523291",
-  "grosse-see": "https://www.google.com/maps/search/?api=1&query=Grosse+See+Unterb%C3%A4ch",
-  "lac-de-combavert": "https://www.google.com/maps/search/?api=1&query=Lac+de+Combavert",
-  "lago-bianco-cevio": "https://www.google.com/maps/search/?api=1&query=Lago+Bianco+Robiei",
-  "laghi-del-boden": "https://www.google.com/maps/search/?api=1&query=Lago+del+Boden+Formazza",
-  "lago-dei-matoergn": "https://www.google.com/maps/search/?api=1&query=Lago+dei+Mat%C3%B6rgn",
-  "stellisee": "https://www.google.com/maps/search/?api=1&query=Stellisee+Zermatt"
+  "grosse-see": "https://www.google.com/maps/search/Grosse%20See/@46.22956,7.77694,15z",
+  "lac-de-combavert": "https://www.komoot.com/highlight/1814348",
+  "lago-bianco-cevio": "https://www.komoot.com/highlight/1328546",
+  "laghi-del-boden": "https://www.komoot.com/highlight/2135938",
+  "lago-dei-matoergn": "https://www.komoot.com/highlight/1985167",
+  "stellisee": "https://www.komoot.com/highlight/275816"
 };
   touren.forEach(t => { if (t.link.includes('komoot')) KOMOOT[t.id] = t.link; });
   const komootLink = (id, name) => KOMOOT[id] ||
@@ -7690,7 +7693,7 @@ const KOMOOT = {
         document.body.appendChild(k);
         k.addEventListener('click', () => setTimeout(() => k.classList.remove('da'), 300));
       }
-      k.href = url; k.textContent = o.name + ' auf komoot öffnen ↗';
+      k.href = url; k.textContent = o.name + (/komoot/.test(url) ? ' auf komoot öffnen ↗' : ' auf der Karte öffnen ↗');
       k.classList.add('da');
       clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('da'), 8000);
     };
