@@ -8094,8 +8094,8 @@ const KOMOOT = {
 
   // ---------- Schnee: Seen nach aktueller Schneehöhe der nächsten SLF-Station einfärben ----------
   const schneeEbene = L.layerGroup();
-  // Farbskala Schneehöhe: gelb (bis 10 cm) → orange → rot → pink → violett (am meisten)
-  const SCHNEE_STUFEN = [[10, '#ffe14d'], [40, '#ff9a1f'], [80, '#f03a2e'], [149, '#ff4fb8'], [Infinity, '#8a3ffc']];
+  // Farbskala Schneehöhe: hellblau (wenig) → dunkelblau (am meisten)
+  const SCHNEE_STUFEN = [[10, '#f4f9ff'], [40, '#a9d4f5'], [80, '#4a9be0'], [149, '#1f5fb8'], [Infinity, '#0b2a6b']];
   const schneeFarbe = cm => SCHNEE_STUFEN.find(([max]) => cm <= max)[1];
   function schneeZeit(d) {
     if (!d) return '';
@@ -8186,7 +8186,7 @@ const KOMOOT = {
             .addTo(mess);
         });
         zoomCheck();
-        hinweis('Schnee an der nächsten SLF-Station: Gelb bis 10 cm · Orange bis 40 · Rot bis 80 · Pink bis 150 · Violett ab 1,5 m · Grau = keine Station');
+        hinweis('Schnee an der nächsten SLF-Station: je dunkler, desto mehr: Fast weiss bis 10 cm · bis 40 · bis 80 · bis 150 · Dunkelblau ab 1,5 m · Grau = keine Station');
       });
     });
     map.on('overlayremove', e => {
