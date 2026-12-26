@@ -7679,7 +7679,16 @@ const KOMOOT = {
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) schweizZeigen(); });
   window.addEventListener('focus', schweizZeigen);
+  const TOUCH = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   function zumSeeFliegen(o, url) {
+    if (TOUCH) {
+      // Handy: Link sofort im selben Tipp öffnen (sonst blockiert der Browser das neue Fenster),
+      // die Karte fliegt im Hintergrund trotzdem zum See
+      const w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (e) {} } else { location.href = url; return; }
+      // Karte bleibt, wie sie ist: beim Zurückkommen sieht man wieder die ganze Übersicht
+      return;
+    }
     if (fliegt) return; fliegt = true;
     const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const oeffnen = () => {
@@ -7796,12 +7805,14 @@ const KOMOOT = {
                    (hatTour ? ' <span title="Strecke vorhanden">🥾</span>' : '') +
                    '</a>';
     li.addEventListener('mouseenter', () => {
+      if (TOUCH) return;
       const el = marker.getElement();
       if (el) el.querySelector('.punkt').classList.add('leuchten');
       marker.setZIndexOffset(1000);
       if (marker.getTooltip()) marker.openTooltip();
     });
     li.addEventListener('mouseleave', () => {
+      if (TOUCH) return;
       const el = marker.getElement();
       if (el) el.querySelector('.punkt').classList.remove('leuchten');
       marker.setZIndexOffset(0);
@@ -7867,10 +7878,12 @@ const KOMOOT = {
     orte.forEach(o => {
       const ms = proSee[o.name]; if (!ms || !o.li) return;
       o.li.addEventListener('mouseenter', () => {
+        if (TOUCH) return;
         if (!map.hasLayer(huettenEbene)) return;
         ms.forEach((m, i) => { const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.add('huette-leuchten'); m.setZIndexOffset(1000); if (i === 0) m.openTooltip(); });
       });
       o.li.addEventListener('mouseleave', () => {
+        if (TOUCH) return;
         ms.forEach(m => { const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.remove('huette-leuchten'); m.setZIndexOffset(0); m.closeTooltip(); });
       });
     });
@@ -7896,8 +7909,8 @@ const KOMOOT = {
         if (e.target.closest('.nametext')) { map.flyTo([g.h.lat, g.h.lng], Math.max(map.getZoom(), 13), { duration: 1.2 }); map.once('moveend', () => m.openPopup()); return; }
         mehr.hidden = !mehr.hidden;
       });
-      li.addEventListener('mouseenter', () => { const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.add('huette-leuchten'); m.setZIndexOffset(1000); m.openTooltip(); });
-      li.addEventListener('mouseleave', () => { const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.remove('huette-leuchten'); m.setZIndexOffset(0); m.closeTooltip(); });
+      li.addEventListener('mouseenter', () => { if (TOUCH) return; const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.add('huette-leuchten'); m.setZIndexOffset(1000); m.openTooltip(); });
+      li.addEventListener('mouseleave', () => { if (TOUCH) return; const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.remove('huette-leuchten'); m.setZIndexOffset(0); m.closeTooltip(); });
       li._d = g.seen[0].d;
       return li;
     }).sort((a, b) => a._d - b._d);
