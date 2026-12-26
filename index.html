@@ -3381,7 +3381,7 @@ const ORTE = [
     "seite": null,
     "touren": [],
     "hoehe": 2682,
-    "flaeche": null,
+    "flaeche": 0.96,
     "gehzeit": 90,
     "sac": "T4",
     "bekannt": 2,
@@ -6696,6 +6696,7 @@ function swisstopoEbenen() {
 function miniKarte(id) {
   const ebenen = swisstopoEbenen();
   const karte = L.map(id, { maxZoom: 18, scrollWheelZoom: false });
+  karte.attributionControl.setPrefix(false);
   ebenen['Luftbild'].addTo(karte);
   L.control.layers(ebenen).addTo(karte);
   L.control.scale({ imperial: false }).addTo(karte);
@@ -6869,8 +6870,8 @@ function routeAuf(karte, t, ebene) {
   .leaflet-control-layers { background: #1d1d1d !important; color: #e8e8e8 !important; }
   .leaflet-bar a { background: #1d1d1d !important; color: #e8e8e8 !important; border-bottom-color: #333 !important; }
   .leaflet-control-scale-line { background: rgba(20,20,20,.7) !important; color: #ddd !important; border-color: #888 !important; }
-  .leaflet-control-attribution { background: rgba(20,20,20,.7) !important; color: #aaa !important; }
-  .leaflet-control-attribution a { color: #ccc !important; }
+  .leaflet-control-attribution { background: rgba(0,0,0,.18) !important; color: rgba(255,255,255,.85) !important; font-size: 7px !important; line-height: 9px !important; padding: 0 3px !important; border-radius: 4px 0 0 0; }
+  .leaflet-control-attribution a { color: rgba(255,255,255,.85) !important; }
   #liste::-webkit-scrollbar { width: 8px; } #liste::-webkit-scrollbar-thumb { background: #333; border-radius: 8px; }
   .leaflet-container { background: #1a1a1a; }
   .leaflet-control-scale-line, .leaflet-bar a, .leaflet-control-zoom a { text-shadow: none !important; }
@@ -7188,6 +7189,7 @@ function startMorph() {
     maxZoom: 18
   }).fitBounds(schweiz);
   window._karte = map;
+  map.attributionControl.setPrefix(false);   // „Leaflet“ mit Flagge ausblenden
 
   // Satellitenbild der ganzen Welt als Hintergrund (sichtbar ausserhalb der Schweiz)
   const esriEbene = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -7929,6 +7931,12 @@ const KOMOOT = {
     'stellisee': { gemeinde: 'freies Campieren in Zermatt verboten' }
   };
   orte.forEach(o => { o.schutz = Object.assign({}, SCHUTZ_FEST[o.id] || {}); });
+  // Tooltip mit Vorschaubild behalten und nur eine Zusatzzeile anhängen
+  function tipMit(o, zeile) {
+    const tt = o.marker.getTooltip(); if (!tt) return;
+    if (o._tip == null) o._tip = tt.getContent();
+    o.marker.setTooltipContent(zeile ? o._tip + `<div class="tip-zusatz">${zeile}</div>` : o._tip);
+  }
   function faerbeSchutz(o, ohneSchnee) {
     if (!ohneSchnee && window._schneeAktiv && o.schnee) return faerbeSchnee(o);
     const treffer = Object.keys(o.schutz).filter(k => schutzAktiv.has(k));
@@ -7937,7 +7945,7 @@ const KOMOOT = {
     icon.options.html = icon.options.html.replace(/background:[^;]+;/, `background:${farbe};`);
     o.marker.setIcon(icon);
     const grund = treffer.map(k => o.schutz[k]).join(', ');
-    o.marker.setTooltipContent(treffer.length ? `${o.name}<br><small>${grund}</small>` : o.name);
+    tipMit(o, treffer.length ? grund : '');
     const p = o.li.querySelector('.punkt');
     if (p) p.style.background = farbe;
     o.li.querySelector('a').title = grund;
@@ -8086,7 +8094,9 @@ const KOMOOT = {
 
   // ---------- Schnee: Seen nach aktueller Schneehöhe der nächsten SLF-Station einfärben ----------
   const schneeEbene = L.layerGroup();
-  const SCHNEE_FARBE = { viel: '#ffffff', wenig: '#9fd3ff', frei: '#e0a040' };
+  // Farbskala Schneehöhe: gelb (bis 10 cm) → orange → rot → pink → violett (am meisten)
+  const SCHNEE_STUFEN = [[10, '#ffe14d'], [40, '#ff9a1f'], [80, '#f03a2e'], [149, '#ff4fb8'], [Infinity, '#8a3ffc']];
+  const schneeFarbe = cm => SCHNEE_STUFEN.find(([max]) => cm <= max)[1];
   function schneeZeit(d) {
     if (!d) return '';
     return new Date(/Z$/.test(d) ? d : d + 'Z').toLocaleString('de-CH', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zurich' }).replace(',', '');
@@ -8107,17 +8117,16 @@ const KOMOOT = {
       const icon = o.marker.options.icon;
       icon.options.html = icon.options.html.replace(/background:[^;]+;/, 'background:#8a8a8a;');
       o.marker.setIcon(icon);
-      o.marker.setTooltipContent(`${o.name}<br><small>Keine Schneestation in der Nähe</small>`);
+      tipMit(o, 'Keine Schneestation in der Nähe');
       const p = o.li.querySelector('.punkt'); if (p) p.style.background = '#8a8a8a';
       return;
     }
-    const stufe = s.x.hs >= 20 ? 'viel' : s.x.hs > 0 ? 'wenig' : 'frei';
-    const farbe = SCHNEE_FARBE[stufe];
+    const farbe = schneeFarbe(s.x.hs);
     const icon = o.marker.options.icon;
     icon.options.html = icon.options.html.replace(/background:[^;]+;/, `background:${farbe};`);
     o.marker.setIcon(icon);
     const text = `Schnee: ${s.x.hs} cm an der SLF-Station ${s.x.n} (${s.x.h} m, ${Math.round(s.km)} km entfernt), ${schneeZeit(s.x.d)}`;
-    o.marker.setTooltipContent(`${o.name}<br><small>${text}</small>`);
+    tipMit(o, `❄ <b>${s.x.hs} cm</b> an der SLF-Station ${s.x.n} (${s.x.h} m, ${Math.round(s.km)} km entfernt) · ${schneeZeit(s.x.d)}`);
     const p = o.li.querySelector('.punkt');
     if (p) p.style.background = farbe;
     o.li.querySelector('a').title = text;
@@ -8130,8 +8139,22 @@ const KOMOOT = {
       if (!url) return Promise.resolve(null);
       if (laden && Date.now() - laden.t < 20 * 60e3) return laden.p;
       const basis = url.replace(/\/+$/, '');
-      const p = Promise.all([0, 1, 2, 3].map(t => fetch(basis + '/schnee?teil=' + t).then(r => r.ok ? r.json() : null).catch(() => null)))
-        .then(teile => { const st = teile.filter(Boolean).flatMap(x => x.stationen); window._schneeDaten = st.length ? st : null; return window._schneeDaten; });
+      // jede Portion bis zu 2-mal versuchen; Fehlergrund merken, damit der Hinweis ihn nennen kann
+      const hole = async t => {
+        for (let v = 0; v < 2; v++) {
+          try {
+            const r = await fetch(basis + '/schnee?teil=' + t, { cache: 'no-store' });
+            if (r.ok) return await r.json();
+            const j = await r.json().catch(() => ({}));
+            window._schneeFehler = 'Fehler ' + r.status + (j.fehler ? ': ' + j.fehler : '');
+          } catch (e) { window._schneeFehler = 'keine Verbindung (' + e.message + ')'; }
+          await new Promise(r => setTimeout(r, 1500));
+        }
+        return null;
+      };
+      window._schneeFehler = '';
+      const p = Promise.all([0, 1, 2, 3].map(hole))
+        .then(teile => { const st = teile.filter(Boolean).flatMap(x => x.stationen); window._schneeDaten = st.length ? st : null; if (!st.length) laden = null; return window._schneeDaten; });
       laden = { t: Date.now(), p };
       return p;
     };
@@ -8151,19 +8174,19 @@ const KOMOOT = {
       window._schneeAktiv = true;
       if (!window.PAL_WORKER_URL) { hinweis('Die Schneedaten laufen über den Worker. Der ist noch nicht eingerichtet.'); return; }
       window._schneeLaden().then(st => {
-        if (!st) { hinweis('Schneedaten gerade nicht erreichbar.'); return; }
+        if (!st) { hinweis('Schneedaten gerade nicht erreichbar' + (window._schneeFehler ? ' – ' + window._schneeFehler : '') + '. Schalt die Ebene nochmal aus und ein.'); return; }
         if (!window._schneeAktiv) return;
         orte.forEach(o => { o.schnee = schneeBeiSee(o, st); faerbeSchnee(o); });
         mess.clearLayers();
         st.forEach(x => {
-          const icon = L.divIcon({ className: '', html: `<div class="schnee-mess${x.hs === 0 ? ' null' : ''}">${x.hs}</div>`, iconSize: [28, 18], iconAnchor: [14, 9] });
+          const icon = L.divIcon({ className: '', html: `<div class="schnee-mess" style="border-left:5px solid ${schneeFarbe(x.hs)}">${x.hs}</div>`, iconSize: [28, 18], iconAnchor: [14, 9] });
           L.marker([x.lat, x.lng], { icon, zIndexOffset: -500 })
             .bindPopup(`<b>${x.n}</b> (${x.h} m)<br>Schneehöhe: <b>${x.hs} cm</b>` + (x.hn != null ? `<br>Neuschnee 24 h: ${x.hn} cm` : '') +
               `<br><small>gemessen ${schneeZeit(x.d)} · SLF-Messstation</small>`)
             .addTo(mess);
         });
         zoomCheck();
-        hinweis('Weiss = 20 cm Schnee oder mehr · Hellblau = etwas Schnee · Orange = schneefrei · Grau = keine Station in der Nähe');
+        hinweis('Schnee an der nächsten SLF-Station: Gelb bis 10 cm · Orange bis 40 · Rot bis 80 · Pink bis 150 · Violett ab 1,5 m · Grau = keine Station');
       });
     });
     map.on('overlayremove', e => {
@@ -8288,6 +8311,8 @@ const KOMOOT = {
 </script>
 <!-- ---------- KI-Assistent ---------- -->
 <style>
+.tip-zusatz{max-width:220px;white-space:normal;font-size:11.5px;line-height:1.35;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);padding:0 10px 8px}
+.leaflet-tooltip:not(.vorschau) .tip-zusatz{padding:3px 0 0;max-width:240px;color:inherit;text-shadow:none}
 .schnee-hinweis{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1300;max-width:90vw;padding:8px 14px;border-radius:14px;color:#fff;font-size:13px;background:rgba(30,40,55,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.3);box-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none}
 .schnee-mess{min-width:28px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:rgba(255,255,255,.92);color:#0b3a66;font:600 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .schnee-mess.null{background:rgba(255,255,255,.55);color:#555}
@@ -8393,6 +8418,7 @@ html.quer #kiKnopf{bottom:30px}
     const live = (typeof ZUHAUSE !== 'undefined' && ZUHAUSE.live) ? ZUHAUSE.live : null;
     return (window._kiOrte || []).map(o => {
       const t = [`${o.name} (${o.region}; ${o.art}${o.hoehe ? ', ' + o.hoehe + ' m' : ''}${o.flaeche != null ? ', ' + o.flaeche + ' ha' : ''})`];
+      t.push('Luftlinie ab Nidau ' + Math.round(Math.hypot((o.lat - 47.1263) * 111.2, (o.lng - 7.2418) * 75.7)) + ' km');
       if (o.sac) t.push('SAC ' + o.sac);
       if (o.gehzeit) t.push(`mit Bahn ${z(o.gehzeit)}${o.hm != null ? ' ↑' + o.hm + ' m' : ''} ab ${o.start}`);
       if (o.gehzeit_strasse) t.push(`ohne Bahn ${z(o.gehzeit_strasse)}${o.km_strasse ? ' ' + o.km_strasse + ' km' : ''}${o.hm_strasse != null ? ' ↑' + o.hm_strasse + ' m' : ''} ab ${o.start_strasse}`);
