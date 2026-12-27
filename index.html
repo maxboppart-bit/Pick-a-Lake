@@ -7062,6 +7062,7 @@ html.quer #start p { font-size: 17px !important; margin: 8px 0 22px !important; 
   <h1>Pick-a-Lake</h1>
   <p id="start-untertitel">Die schönsten Bergseen der Schweiz</p>
   <button type="button" onclick="startMorph()">Wanderung planen</button>
+  <div style="position:fixed;right:8px;bottom:6px;font-size:10px;color:rgba(255,255,255,.55)">Version 63</div>
 </div>
 <script>
 (function(){
@@ -7682,14 +7683,6 @@ const KOMOOT = {
   window.addEventListener('focus', schweizZeigen);
   const TOUCH = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   function zumSeeFliegen(o, url) {
-    if (TOUCH) {
-      // Handy: Link sofort im selben Tipp öffnen (sonst blockiert der Browser das neue Fenster),
-      // die Karte fliegt im Hintergrund trotzdem zum See
-      const w = window.open(url, '_blank');
-      if (w) { try { w.opener = null; } catch (e) {} } else { location.href = url; return; }
-      // Karte bleibt, wie sie ist: beim Zurückkommen sieht man wieder die ganze Übersicht
-      return;
-    }
     if (fliegt) return; fliegt = true;
     const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const oeffnen = () => {
@@ -7789,7 +7782,7 @@ const KOMOOT = {
       if (!a || a._verbunden) return; a._verbunden = true;
       a.addEventListener('click', e => {
         if (gezogen) { e.preventDefault(); gezogen = false; return; }
-        if (TOUCH) return;   // Handy: der normale Link öffnet komoot, die App bleibt im Hintergrund erhalten
+        if (TOUCH) return;   // Handy: normaler Link (öffnet sofort, ohne Animation und ohne Extra-Knopf)
         e.preventDefault();
         zumSeeFliegen(o, a.href);
       });
@@ -7832,7 +7825,7 @@ const KOMOOT = {
     li.style.flexWrap = 'wrap';
     li.appendChild(mehr);
     li.addEventListener('click', e => {
-      if (TOUCH && e.target.closest('.nametext')) return;   // Handy: Name tippen = normaler Link zu komoot
+      if (TOUCH && e.target.closest('.nametext')) return;   // Handy: Name tippen = normaler Link
       e.preventDefault();
       if (e.target.closest('.nametext')) { zumSeeFliegen(o, li.querySelector('a').href); return; }   // Name: hinzoomen, dann Seite öffnen
       if (TOUCH) {   // Handy: Tippen aufs Feld markiert den See auf der Karte (statt Maus-drüber)
