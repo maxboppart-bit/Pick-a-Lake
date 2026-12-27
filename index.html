@@ -1640,7 +1640,7 @@ const ORTE = [
     "sterne": 4.9
   },
   {
-    "name": "Lac Bleu (Arolla)",
+    "name": "Lac Bleu",
     "art": "See",
     "lat": 46.05057576198573,
     "lng": 7.48009209198688,
@@ -5188,7 +5188,7 @@ const ORTE = [
     ]
   },
   {
-    "name": "Oberstsee (Fläsch)",
+    "name": "Oberstsee",
     "art": "See",
     "lat": 47.0453729519109,
     "lng": 9.574628422558929,
@@ -7483,7 +7483,7 @@ async function berechneAnreise(adresse, status, fertig) {
   fertig(live);
 }
 const KOMOOT = {
-      "lej-minor": "https://www.komoot.com/highlight/553267",
+      "lej-minor": "https://www.komoot.com/highlight/3253831",
   "lago-vago": "https://www.komoot.com/highlight/2258956",
       "crestasee": "https://www.komoot.com/highlight/94342",
       "chammseeli": "https://www.google.com/maps/search/Chammseeli/@47.03154,9.18551,15z",
@@ -7493,13 +7493,13 @@ const KOMOOT = {
   "seenalper-seeli": "https://www.komoot.com/highlight/5852684",
   "tschawinersee": "https://www.komoot.com/highlight/6202255",
   "geisspfadsee": "https://www.komoot.com/highlight/3723296",
-  "oberhornsee": "https://www.komoot.com/highlight/162844",
+  "oberhornsee": "https://www.komoot.com/highlight/6643839",
   "sirwoltesee": "https://www.komoot.com/highlight/6880099",
   "maesserbach": "https://www.komoot.com/highlight/353588",
   "batoeni": "https://www.komoot.com/highlight/1664845",
   "leidsee": "https://www.komoot.com/highlight/3622506",
   "distelsee": "https://www.komoot.com/highlight/992804",
-  "lago-superiore": "https://www.komoot.com/highlight/2682316",
+  "lago-superiore": "https://www.komoot.com/highlight/4925238",
   "lago-di-morghirolo": "https://www.komoot.com/highlight/555248",
   "lago-di-leit": "https://www.komoot.com/highlight/471648",
   "laghetti-laiozz": "https://www.google.com/maps/search/Laghetti%20Laiozz/@46.46264,8.55522,15z",
@@ -7520,11 +7520,11 @@ const KOMOOT = {
   "lai-grand": "https://www.komoot.com/highlight/867796",
   "pischasee": "https://www.komoot.com/highlight/7766254",
   "graetlisee": "https://www.komoot.com/highlight/2620847",
-  "tschingelsee-brunnital": "https://www.google.com/maps/search/Tschingelseeli/@46.77434,8.81713,15z",
+  "tschingelsee-brunnital": "https://www.google.com/maps/search/?api=1&query=Tschingelseeli%2C%206475%20Silenen",
   "lac-de-louvie": "https://www.komoot.com/highlight/2167383",
   "lac-d-arpitettaz": "https://www.komoot.com/highlight/890508",
   "lunghinsee": "https://www.komoot.com/highlight/987740",
-  "lej-grevasalvas": "https://www.komoot.com/highlight/757965",
+  "lej-grevasalvas": "https://www.komoot.com/highlight/270829",
   "partnunsee": "https://www.komoot.com/highlight/244927",
   "lac-du-grand-le": "https://www.google.com/maps/search/Lac%20du%20Grand%20L%C3%A9/@45.89290,7.15915,15z",
   "gouille-du-dragon": "https://www.komoot.com/highlight/3694843",
@@ -7543,7 +7543,7 @@ const KOMOOT = {
       "lagh-da-la-duana": "https://www.komoot.com/highlight/1084771",
       "lagh-da-val-viola": "https://www.komoot.com/highlight/172384",
       "lago-di-saoseo": "https://www.komoot.com/de-de/highlight/329538",
-      "lai-blau-guarda": "https://www.komoot.com/highlight/99527",
+      "lai-blau-guarda": "https://www.komoot.com/highlight/294210",
   "lai-blau-lukmanier": "https://www.komoot.com/highlight/99527",
       "lai-da-macun": "https://www.komoot.com/highlight/756839",
       "lai-da-rims": "https://www.komoot.com/highlight/71044",
@@ -7558,7 +7558,7 @@ const KOMOOT = {
       "seewlisee": "https://www.komoot.com/highlight/909707",
       "stockhorn": "https://www.komoot.com/highlight/219419",
       "surettaseen": "https://www.komoot.com/de-de/highlight/523291",
-  "grosse-see": "https://www.google.com/maps/search/Grosse%20See/@46.22956,7.77694,15z",
+  "grosse-see": "https://www.komoot.com/highlight/301138",
   "lac-de-combavert": "https://www.komoot.com/highlight/1814348",
   "lago-bianco-cevio": "https://www.komoot.com/highlight/1328546",
   "laghi-del-boden": "https://www.komoot.com/highlight/2135938",
@@ -7702,7 +7702,7 @@ const KOMOOT = {
         document.body.appendChild(k);
         k.addEventListener('click', () => setTimeout(() => k.classList.remove('da'), 300));
       }
-      k.href = url; k.textContent = o.name + (/komoot/.test(url) ? ' auf komoot öffnen ↗' : ' auf der Karte öffnen ↗');
+      k.href = url; k.textContent = o.name + (/komoot/.test(url) ? ' auf komoot öffnen ↗' : /hikr/.test(url) ? ' auf hikr öffnen ↗' : ' auf der Karte öffnen ↗');
       k.classList.add('da');
       clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('da'), 8000);
     };
@@ -7804,20 +7804,21 @@ const KOMOOT = {
     li.innerHTML = `<a class="seelink" href="${komootLink(o.id, o.name)}" target="_blank" rel="noopener"><span class="punkt" style="background:${farben[o.art]}"></span><span class="seename"><span class="nametext">${o.name}</span></span>` +
                    (hatTour ? ' <span title="Strecke vorhanden">🥾</span>' : '') +
                    '</a>';
-    li.addEventListener('mouseenter', () => {
-      if (TOUCH) return;
+    const leuchtenAn = () => {
       const el = marker.getElement();
       if (el) el.querySelector('.punkt').classList.add('leuchten');
       marker.setZIndexOffset(1000);
       if (marker.getTooltip()) marker.openTooltip();
-    });
-    li.addEventListener('mouseleave', () => {
-      if (TOUCH) return;
+    };
+    const leuchtenAus = () => {
       const el = marker.getElement();
       if (el) el.querySelector('.punkt').classList.remove('leuchten');
       marker.setZIndexOffset(0);
       if (marker.getTooltip() && !window._kartenFlug) marker.closeTooltip();
-    });
+    };
+    o._leuchtenAn = leuchtenAn; o._leuchtenAus = leuchtenAus;
+    li.addEventListener('mouseenter', () => { if (!TOUCH) leuchtenAn(); });
+    li.addEventListener('mouseleave', () => { if (!TOUCH) leuchtenAus(); });
     const zusatz = document.createElement('small');
     zusatz.className = 'zusatz';
     zusatz.style.cssText = 'opacity:.7;display:none';
@@ -7831,6 +7832,10 @@ const KOMOOT = {
     li.addEventListener('click', e => {
       e.preventDefault();
       if (e.target.closest('.nametext')) { zumSeeFliegen(o, li.querySelector('a').href); return; }   // Name: hinzoomen, dann Seite öffnen
+      if (TOUCH) {   // Handy: Tippen aufs Feld markiert den See auf der Karte (statt Maus-drüber)
+        if (window._getippt && window._getippt !== o) { window._getippt._leuchtenAus(); if (window._getippt._huettenAus) window._getippt._huettenAus(); }
+        window._getippt = o; leuchtenAn(); if (o._huettenAn) o._huettenAn();
+      }
       const s = window.sortArt();
       if (/^anreise/.test(s) || s === 'huette') mehr.hidden = !mehr.hidden;
       else if ((s === 'ruhig' || s === 'bekannt') && o.sterne != null) {
@@ -7877,15 +7882,13 @@ const KOMOOT = {
     });
     orte.forEach(o => {
       const ms = proSee[o.name]; if (!ms || !o.li) return;
-      o.li.addEventListener('mouseenter', () => {
-        if (TOUCH) return;
+      o._huettenAn = () => {
         if (!map.hasLayer(huettenEbene)) return;
         ms.forEach((m, i) => { const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.add('huette-leuchten'); m.setZIndexOffset(1000); if (i === 0) m.openTooltip(); });
-      });
-      o.li.addEventListener('mouseleave', () => {
-        if (TOUCH) return;
-        ms.forEach(m => { const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.remove('huette-leuchten'); m.setZIndexOffset(0); m.closeTooltip(); });
-      });
+      };
+      o._huettenAus = () => { ms.forEach(m => { const el = m.getElement(); if (el) el.querySelector('.huettenpunkt').classList.remove('huette-leuchten'); m.setZIndexOffset(0); m.closeTooltip(); }); };
+      o.li.addEventListener('mouseenter', () => { if (!TOUCH) o._huettenAn(); });
+      o.li.addEventListener('mouseleave', () => { if (!TOUCH) o._huettenAus(); });
     });
     // eigene Liste: jede Hütte genau einmal
     const ulH = document.getElementById('orte');
