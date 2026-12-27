@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <style>html,body{background:#1a1a1a}</style>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pick-a-Lake – Seen der Schweiz</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6729,6 +6729,9 @@ function routeAuf(karte, t, ebene) {
   header h1 { font-size: 18px; margin: 0; font-weight: 600; }
   header span { opacity: .75; font-size: 14px; }
   main { flex: 1; display: flex; min-height: 0; }
+  /* iPhone quer: Karte bis an den Rand, nur die Liste links rückt von der Kamera-Aussparung weg */
+  main { padding-left: env(safe-area-inset-left, 0px); }
+  html.quer main { padding-left: 0; }
   #liste {
     width: 260px; overflow-y: auto; background: #f7f7f4; border-right: 1px solid #ddd;
   }
@@ -7062,7 +7065,7 @@ html.quer #start p { font-size: 17px !important; margin: 8px 0 22px !important; 
   <h1>Pick-a-Lake</h1>
   <p id="start-untertitel">Die schönsten Bergseen der Schweiz</p>
   <button type="button" onclick="startMorph()">Wanderung planen</button>
-  <div style="position:fixed;right:8px;bottom:6px;font-size:10px;color:rgba(255,255,255,.55)">Version 63</div>
+  <div style="position:fixed;right:8px;bottom:6px;font-size:10px;color:rgba(255,255,255,.55)">Version 64</div>
 </div>
 <script>
 (function(){
