@@ -2,6 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
+<style>html,body{background:#1a1a1a}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pick-a-Lake – Seen der Schweiz</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7787,8 +7788,9 @@ const KOMOOT = {
       const a = marker.getElement() && marker.getElement().querySelector('a');
       if (!a || a._verbunden) return; a._verbunden = true;
       a.addEventListener('click', e => {
+        if (gezogen) { e.preventDefault(); gezogen = false; return; }
+        if (TOUCH) return;   // Handy: der normale Link öffnet komoot, die App bleibt im Hintergrund erhalten
         e.preventDefault();
-        if (gezogen) { gezogen = false; return; }
         zumSeeFliegen(o, a.href);
       });
     };
@@ -7830,6 +7832,7 @@ const KOMOOT = {
     li.style.flexWrap = 'wrap';
     li.appendChild(mehr);
     li.addEventListener('click', e => {
+      if (TOUCH && e.target.closest('.nametext')) return;   // Handy: Name tippen = normaler Link zu komoot
       e.preventDefault();
       if (e.target.closest('.nametext')) { zumSeeFliegen(o, li.querySelector('a').href); return; }   // Name: hinzoomen, dann Seite öffnen
       if (TOUCH) {   // Handy: Tippen aufs Feld markiert den See auf der Karte (statt Maus-drüber)
