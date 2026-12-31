@@ -7918,9 +7918,9 @@ async function tourRouteZeigen(u, ziel) {
     if (window._tourRouteId !== id) return;
     tourRouteWeg();
     const unten = L2.polyline(pts, { color: '#ffffff', weight: 4.5, opacity: .85, interactive: false, lineCap: 'round', lineJoin: 'round' });
-    const oben = L2.polyline(pts, { color: '#e8452c', weight: 2.5, opacity: 1, interactive: false, lineCap: 'round', lineJoin: 'round' });
+    const oben = L2.polyline(pts, { color: '#ff0000', weight: 2.5, opacity: 1, interactive: false, lineCap: 'round', lineJoin: 'round' });
     const start = L2.circleMarker(pts[0], { radius: 6, color: '#fff', weight: 2, fillColor: '#2e8b57', fillOpacity: 1, interactive: false });
-    const ziel = L2.circleMarker(pts[pts.length - 1], { radius: 6, color: '#fff', weight: 2, fillColor: '#e8452c', fillOpacity: 1, interactive: false });
+    const ziel = L2.circleMarker(pts[pts.length - 1], { radius: 6, color: '#fff', weight: 2, fillColor: '#ff0000', fillOpacity: 1, interactive: false });
     window._tourLinie = L2.layerGroup([unten, oben, start]).addTo(m);
     // Linie vom Start bis zum Ziel „zeichnen“
     const dauer = 6000;
